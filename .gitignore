@@ -1,0 +1,9 @@
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.doccache
+logs.txt
+exported_logs.txt
+.DS_Store
