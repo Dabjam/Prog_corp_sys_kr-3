@@ -6,60 +6,87 @@
         xmlns:models="using:HttpMonitorSystem.Models"
         mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="700"
         x:Class="HttpMonitorSystem.MainWindow"
-        Title="HTTP Monitor System"
-        Background="#1E1E1E" Foreground="White" FontFamily="Inter, Arial"
+        Title="Лаборатория мониторинга HTTP"
+        Background="#F3F4F6" Foreground="#111827" FontFamily="Inter, Segoe UI, Arial"
         x:CompileBindings="False">
 
   <Window.Styles>
     <Style Selector="TextBlock">
-      <Setter Property="Foreground" Value="#E0E0E0"/>
+      <Setter Property="Foreground" Value="#374151"/>
     </Style>
     <Style Selector="TextBox">
-      <Setter Property="Background" Value="#2D2D30"/>
-      <Setter Property="Foreground" Value="White"/>
-      <Setter Property="BorderBrush" Value="#3F3F46"/>
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="BorderBrush" Value="#D1D5DB"/>
+      <Setter Property="BorderThickness" Value="1.2"/>
       <Setter Property="Padding" Value="8"/>
-      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="CornerRadius" Value="8"/>
     </Style>
     <Style Selector="Button">
-      <Setter Property="Background" Value="#007ACC"/>
-      <Setter Property="Foreground" Value="White"/>
-      <Setter Property="Padding" Value="10,6"/>
-      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Background" Value="#334155"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Padding" Value="12,8"/>
+      <Setter Property="CornerRadius" Value="8"/>
       <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style Selector="Button:pointerover /template/ ContentPresenter">
-      <Setter Property="Background" Value="#1C97EA"/>
+      <Setter Property="Background" Value="#475569"/>
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="Foreground" Value="#334155"/>
+      <Setter Property="BorderBrush" Value="#D1D5DB"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#F3F4F6"/>
     </Style>
     <Style Selector="ComboBox">
-      <Setter Property="Background" Value="#2D2D30"/>
-      <Setter Property="Foreground" Value="White"/>
-      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="BorderBrush" Value="#D1D5DB"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="ComboBoxItem">
+      <Setter Property="Foreground" Value="#111827"/>
     </Style>
     <Style Selector="DataGrid">
-      <Setter Property="Background" Value="#252526"/>
-      <Setter Property="RowBackground" Value="#1E1E1E"/>
-      <Setter Property="Foreground" Value="#E0E0E0"/>
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="RowBackground" Value="#F9FAFB"/>
+      <Setter Property="Foreground" Value="#111827"/>
       <Setter Property="GridLinesVisibility" Value="Horizontal"/>
       <Setter Property="HeadersVisibility" Value="Column"/>
+      <Setter Property="BorderBrush" Value="#D1D5DB"/>
+      <Setter Property="CornerRadius" Value="8"/>
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Background" Value="#E5E7EB"/>
+      <Setter Property="Foreground" Value="#111827"/>
+      <Setter Property="BorderBrush" Value="#D1D5DB"/>
+      <Setter Property="BorderThickness" Value="0,0,1,1"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="DataGridColumnHeader:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Foreground" Value="#111827"/>
     </Style>
   </Window.Styles>
 
   <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, *">
     
     <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" 
-               Text="HTTP Мониторинг" FontSize="24" FontWeight="Bold" 
-               HorizontalAlignment="Center" Margin="0,15,0,15" Foreground="#007ACC"/>
+               Text="ЛАБОРАТОРИЯ МОНИТОРИНГА HTTP" FontSize="22" FontWeight="Bold" 
+               HorizontalAlignment="Center" Margin="0,18,0,16" Foreground="#111827" LetterSpacing="1.8"/>
 
-    <Border Grid.Row="1" Grid.Column="0" Background="#252526" Margin="10,0,5,10" CornerRadius="8" Padding="15">
+    <Border Grid.Row="1" Grid.Column="0" Background="#FFFFFF" BorderBrush="#D1D5DB" BorderThickness="1.2" Margin="12,0,6,12" CornerRadius="12" Padding="16">
       <Grid RowDefinitions="Auto, Auto, Auto, *, Auto, 150">
-        <TextBlock Text="Сервер" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+        <TextBlock Text="Сервер и мониторинг" FontSize="19" FontWeight="Bold" Margin="0,0,0,12" Foreground="#1F2937"/>
         
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,15">
-          <TextBlock Text="Порт:" VerticalAlignment="Center"/>
-          <TextBox Name="PortTextBox" Text="8080" Width="80"/>
+          <TextBlock Text="Порт сервера:" VerticalAlignment="Center"/>
+          <TextBox Name="PortTextBox" Text="8080" Width="90"/>
           <Button Name="StartStopButton" Content="Запустить" Click="OnStartStopClick"/>
-          <Button Content="Сохранить лог" Click="OnSaveLogsClick" Background="#3E3E42" />
+          <Button Classes="secondary" Content="Экспорт логов" Click="OnSaveLogsClick" />
         </StackPanel>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
@@ -69,29 +96,33 @@
             <ComboBoxItem>POST</ComboBoxItem>
           </ComboBox>
           <TextBox Name="StatusFilterTextBox" Watermark="Статус код" Width="100" TextChanged="OnStatusFilterChanged"/>
+          <ComboBox Name="ChartRangeComboBox" SelectedIndex="0" SelectionChanged="OnChartRangeChanged" Width="150">
+            <ComboBoxItem>По минутам</ComboBoxItem>
+            <ComboBoxItem>По часам</ComboBoxItem>
+          </ComboBox>
         </StackPanel>
         
         <DataGrid Grid.Row="3" Name="LogsDataGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,10">
           <DataGrid.Columns>
             <DataGridTextColumn Header="Время" Binding="{Binding Timestamp, StringFormat='HH:mm:ss'}" />
             <DataGridTextColumn Header="Метод" Binding="{Binding Method}" />
-            <DataGridTextColumn Header="Путь" Binding="{Binding Url}" />
+            <DataGridTextColumn Header="Маршрут" Binding="{Binding Url}" />
             <DataGridTextColumn Header="Статус" Binding="{Binding StatusCode}" />
             <DataGridTextColumn Header="Время (мс)" Binding="{Binding ProcessingTimeMs}" />
           </DataGrid.Columns>
         </DataGrid>
 
-        <Border Grid.Row="4" Background="#2D2D30" CornerRadius="4" Padding="10" Margin="0,0,0,10">
-          <TextBlock Name="StatsTextBlock" Text="GET: 0 | POST: 0 | Среднее время: 0 мс" />
+        <Border Grid.Row="4" Background="#F9FAFB" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,10">
+          <TextBlock Name="StatsTextBlock" Text="GET: 0 | POST: 0 | Среднее время: 0 мс" Foreground="#374151"/>
         </Border>
 
         <lvc:CartesianChart Grid.Row="5" Name="RequestsChart" Series="{Binding Series}" XAxes="{Binding XAxes}" YAxes="{Binding YAxes}" />
       </Grid>
     </Border>
 
-    <Border Grid.Row="1" Grid.Column="1" Background="#252526" Margin="5,0,10,10" CornerRadius="8" Padding="15">
+    <Border Grid.Row="1" Grid.Column="1" Background="#FFFFFF" BorderBrush="#D1D5DB" BorderThickness="1.2" Margin="6,0,12,12" CornerRadius="12" Padding="16">
       <Grid RowDefinitions="Auto, Auto, *, Auto, *">
-        <TextBlock Text="Клиент" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+        <TextBlock Text="HTTP клиент" FontSize="19" FontWeight="Bold" Margin="0,0,0,12" Foreground="#1F2937"/>
 
         <Grid Grid.Row="1" ColumnDefinitions="Auto, *, Auto" Margin="0,0,0,15">
           <ComboBox Grid.Column="0" Name="ClientMethodComboBox" SelectedIndex="0" SelectionChanged="OnClientMethodChanged" Margin="0,0,10,0">
@@ -109,7 +140,7 @@
         <TextBlock Grid.Row="3" Text="Ответ:" FontWeight="SemiBold" Margin="0,0,0,5"/>
         
         <TextBox Grid.Row="4" Name="ClientResponseTextBox" AcceptsReturn="True" IsReadOnly="True"
-                 TextWrapping="Wrap" Watermark="Здесь будет ответ сервера" Background="#1E1E1E"/>
+                 TextWrapping="Wrap" Watermark="Здесь будет ответ сервера" Background="#FFFFFF" BorderBrush="#D1D5DB"/>
       </Grid>
     </Border>
 
